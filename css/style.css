@@ -23,8 +23,10 @@ nav a:hover{ color:var(--c2) }
 nav .cta{ padding:8px 18px; border-radius:6px; background:var(--c1); color:#fff }
 
 /* Accueil */
-.accueil{ display:grid; grid-template-columns:1fr 1.35fr; gap:5vw; align-items:center; padding:70px 6vw 80px }
+.accueil{ display:grid; grid-template-columns:1fr 1.35fr; gap:5vw; align-items:center; padding:44px 6vw 70px }
 .sur-titre{ font-size:clamp(20px,2vw,26px); font-weight:600; color:var(--c2); margin-bottom:16px }
+/* Photo au-dessus du nom : recadrée en carré par object-fit, jamais étirée */
+.portrait{ display:block; width:clamp(150px,14vw,190px); height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 12%; border:5px solid var(--c1); border-radius:16px }
 h1{ font-size:clamp(40px,5vw,66px); line-height:1.05; margin:14px 0 20px }
 h1 span{ color:var(--c1) }
 .chapo{ max-width:520px; margin-bottom:28px }
@@ -33,11 +35,10 @@ h1 span{ color:var(--c1) }
 .btn.clair{ background:none; color:var(--c1); box-shadow:inset 0 0 0 2px var(--c1) }
 
 /* La coche : grille 7 × 5, chaque carte à la place d'un carré du logo */
-.coche{ display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(5,1fr); gap:8px; aspect-ratio:7/5 }
+.coche{ align-self:start; display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(5,1fr); gap:8px; aspect-ratio:7/5 }
 .coche a{ border-radius:12%; overflow:hidden; border:5px solid; transition:transform .25s }
 .coche a:hover{ transform:scale(1.35); z-index:2 }
 .coche img{ width:100%; height:100%; object-fit:cover }
-.coche .portrait{ grid-area:1/2/4/5; min-height:0; border:5px solid var(--c1); border-radius:16px; object-position:50% 20% }
 .coche .c1{ border-color:var(--c1) } .coche .c2{ border-color:var(--c2) } .coche .c3{ border-color:var(--c3) } .coche .c4{ border-color:var(--c4) } .coche .c5{ border-color:var(--c5) }
 
 /* Sections : titre précédé d'un petit carré du logo */
