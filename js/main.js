@@ -66,6 +66,17 @@ EBOOKS.forEach(([titre, niveau, prix], i) => {
   $("#ebooks").append(a);
 });
 
+// Notebooks : un clic choisit le notebook dans le formulaire
+NOTEBOOKS.forEach(([titre, niveau, prix], i) => {
+  const nom = `Notebook ${i + 1} : ${titre}`;
+  $("#choix-notebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
+  const a = document.createElement("a");
+  a.href = "#contact";
+  a.innerHTML = `<img src="images/notebooks/${i + 1}.webp" alt="Carte faite dans le notebook ${i + 1}" width="480" height="480" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span><u>Commander</u>`;
+  a.onclick = () => { tous.close(); $("#commande").elements.quoi.value = nom; };
+  $("#notebooks").append(a);
+});
+
 // Lecteur : sommaire, introduction et chapitre 1, puis la page suivante floutée et le bouton d'achat
 const lecteur = $("#lecteur");
 let choisi = "";

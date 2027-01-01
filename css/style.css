@@ -101,14 +101,14 @@ dialog[open]{ display:grid; grid-template-columns:1.4fr 1fr; gap:28px }
 
 /* E-books et formation */
 #tous-ebooks[open]{ display:block; max-width:1000px; padding:30px }
-#tous-ebooks h3{ color:var(--c1) } #tous-ebooks .ebooks{ margin-top:18px } #tous-ebooks .pack{ margin-bottom:0; background:var(--voile) }
+#tous-ebooks h3{ color:var(--c1) } #tous-ebooks .suite-nb{ margin-top:34px } #tous-ebooks .ebooks{ margin-top:18px } #tous-ebooks .pack{ margin-bottom:0; background:var(--voile) }
 .coin{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:22px; border-radius:10px; background:#fff; color:var(--encre); font-size:15px; text-align:center }
 .coin b{ font-size:19px; margin-top:16px } .coin u{ margin-top:6px; font-weight:700; color:var(--c1) }
 .pile{ display:flex } .pile img{ width:130px; border-radius:4px; box-shadow:0 6px 18px rgba(26,26,46,.25); transform:rotate(-4deg); transition:transform .2s }
 .pile img + img{ margin-left:-46px; transform:rotate(4deg) translateY(8px) } .coin:hover .pile img{ transform:none }
 .ebooks{ display:grid; grid-template-columns:repeat(5,1fr); gap:18px }
 .ebooks a{ display:flex; flex-direction:column; gap:4px; color:var(--encre); text-decoration:none; font-size:14px; line-height:1.3 }
-.ebooks img{ width:100%; border-radius:6px; box-shadow:0 4px 14px rgba(26,26,46,.18); margin-bottom:6px; transition:transform .2s }
+.ebooks img{ width:100%; height:auto; border-radius:6px; box-shadow:0 4px 14px rgba(26,26,46,.18); margin-bottom:6px; transition:transform .2s }
 .ebooks a:hover img{ transform:translateY(-4px) }
 .ebooks small{ color:#555 }
 .ebooks span{ font-weight:700; color:var(--c1) }

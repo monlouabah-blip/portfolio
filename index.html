@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://monlouabah-blip.github.io/portfolio/">
   <meta property="og:image" content="https://monlouabah-blip.github.io/portfolio/images/partage.jpg">
   <link rel="icon" href="images/favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <!-- Ouverture : le logo se construit, puis la page apparaît (réglages dans style.css, « Ouverture ») -->
@@ -79,7 +79,7 @@
         </article>
         <button id="voir-ebooks" class="coin">
           <span class="pile"><img src="images/ebooks/ebook_06.jpg" alt=""><img src="images/ebooks/ebook_03.jpg" alt=""></span>
-          <b>10 e-books de géomatique</b><span>De QGIS à Earth Engine, à partir de 3 500 FCFA</span><u>Feuilleter les e-books</u>
+          <b>10 e-books de géomatique</b><span>Et 5 notebooks Python et IA, à partir de 5 000 FCFA</span><u>Feuilleter les e-books</u>
         </button>
       </div>
     </section>
@@ -120,7 +120,7 @@
         <label>Ton nom<input name="nom" required autocomplete="name"></label>
         <label>Ce que tu veux<select name="quoi" required>
           <option>Carte de localisation</option><option>Carte thématique</option><option>Appli de collecte terrain</option>
-          <optgroup id="choix-ebooks" label="E-books"></optgroup><option>Pack des 10 e-books</option><option>Formation IA</option><option>Îlots de chaleur : en savoir plus</option></select></label>
+          <optgroup id="choix-ebooks" label="E-books"></optgroup><option>Pack des 10 e-books</option><optgroup id="choix-notebooks" label="Notebooks Python et IA"></optgroup><option>Pack des 5 notebooks</option><option>Formation IA</option><option>Îlots de chaleur : en savoir plus</option></select></label>
         <label>Ta filière et ta zone d'étude<input name="zone" placeholder="ex. Sociologie, commune de Yopougon"></label>
         <label>Ton message<textarea name="message" rows="3" placeholder="Délai, format, questions…"></textarea></label>
         <button type="submit">Envoyer sur WhatsApp</button>
@@ -142,7 +142,11 @@
     <h3>Collection GéoTik : 10 e-books de géomatique</h3>
     <p>Touche un livre pour lire ses premières pages.</p>
     <div id="ebooks" class="ebooks"></div>
-    <p class="pack"><b>Pack intégral, les 10 e-books :</b> 35 000 FCFA au lieu de 52 000 FCFA.</p>
+    <p class="pack"><b>Pack intégral, les 10 e-books :</b> 65 000 FCFA au lieu de 92 000 FCFA.</p>
+    <h3 class="suite-nb">5 notebooks Python : la géomatique et l'IA</h3>
+    <p>Cinq enquêtes à lancer soi-même, sur de vraies images satellites de Yamoussoukro, de la plus simple à la plus corsée.</p>
+    <div id="notebooks" class="ebooks"></div>
+    <p class="pack"><b>Les 5 notebooks :</b> 35 000 FCFA au lieu de 50 000 FCFA.</p>
   </dialog>
 
   <dialog id="lecteur">
@@ -151,8 +155,8 @@
     <div class="lecteur-bas"><span id="lecteur-prix"></span><a href="#contact" class="acheter">Acheter le livre</a></div>
   </dialog>
 
-  <script src="js/projets.js?v=4"></script>
-  <script src="js/apercus.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/projets.js?v=5"></script>
+  <script src="js/apercus.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

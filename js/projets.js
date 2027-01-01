@@ -611,14 +611,23 @@ const THEMATIQUES = [
 
 // E-books : titres, niveaux et prix repris du README de la collection GEOTIK (Drive, oct. 2026)
 const EBOOKS = [
- ["Les fondamentaux de la géomatique", "Débutant", "3 500"],
- ["Systèmes de coordonnées et projections", "Débutant à intermédiaire", "4 000"],
- ["QGIS de A à Z", "Débutant", "5 000"],
- ["Sémiologie graphique et mise en page cartographique", "Tous niveaux", "4 000"],
- ["Télédétection et images satellites", "Intermédiaire", "5 500"],
- ["Google Earth Engine pour l'analyse environnementale", "Intermédiaire", "6 000"],
- ["Python pour la géomatique", "Intermédiaire", "6 000"],
- ["GNSS et collecte de données terrain", "Débutant à intermédiaire", "4 500"],
- ["Bases de données spatiales avec PostGIS", "Intermédiaire à avancé", "6 000"],
- ["Analyse spatiale et modélisation", "Intermédiaire à avancé", "6 000"]
+ ["Les fondamentaux de la géomatique", "Débutant", "5 000"],
+ ["Systèmes de coordonnées et projections", "Débutant à intermédiaire", "6 000"],
+ ["QGIS de A à Z", "Débutant", "7 500"],
+ ["Sémiologie graphique et mise en page cartographique", "Tous niveaux", "6 500"],
+ ["Télédétection et images satellites", "Intermédiaire", "9 000"],
+ ["Google Earth Engine pour l'analyse environnementale", "Intermédiaire", "12 000"],
+ ["Python pour la géomatique", "Intermédiaire", "14 000"],
+ ["GNSS et collecte de données terrain", "Débutant à intermédiaire", "7 000"],
+ ["Bases de données spatiales avec PostGIS", "Intermédiaire à avancé", "15 000"],
+ ["Analyse spatiale et modélisation", "Intermédiaire à avancé", "10 000"]
+];
+
+// Les 5 notebooks Python : [titre, niveau, prix]
+const NOTEBOOKS = [
+ ["Le pixel qui parle : trouver l'eau", "Débutant", "5 000"],
+ ["La machine sans professeur", "Intermédiaire", "7 000"],
+ ["Le modèle qui trichait", "Intermédiaire à avancé", "10 000"],
+ ["Dix ans de ville, de 2015 à 2026", "Avancé", "13 000"],
+ ["Le réseau de neurones au tribunal", "Expert", "15 000"]
 ];
