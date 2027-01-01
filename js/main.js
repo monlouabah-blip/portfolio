@@ -9,7 +9,7 @@ const tuiles = [...LOCALISATION.map(p => [p, "#localisation"]), ...THEMATIQUES.m
 $("#coche").innerHTML = COCHE.map(([c, r, coul], i) => {
   const [p, lien] = tuiles[i];
   return `<a class="${coul}" style="grid-area:${r}/${c}" href="${lien}" title="${p.titre}"><img src="vignettes/${p.fichier}.jpg" alt="${p.titre}"></a>`;
-}).join("");
+}).join("") + `<img class="portrait" src="images/photo.jpg" alt="BAH Oulai Hénoc Monloua" onerror="this.remove()">`;
 
 // Cartes de localisation : une grande carte, des vignettes pour changer
 function montrer(i) {

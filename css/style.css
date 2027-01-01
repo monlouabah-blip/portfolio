@@ -24,7 +24,7 @@ nav .cta{ padding:8px 18px; border-radius:6px; background:var(--c1); color:#fff 
 
 /* Accueil */
 .accueil{ display:grid; grid-template-columns:1fr 1.35fr; gap:5vw; align-items:center; padding:70px 6vw 80px }
-.sur-titre{ font-weight:600; color:var(--c2); letter-spacing:.04em }
+.sur-titre{ font-size:clamp(20px,2vw,26px); font-weight:600; color:var(--c2); margin-bottom:16px }
 h1{ font-size:clamp(40px,5vw,66px); line-height:1.05; margin:14px 0 20px }
 h1 span{ color:var(--c1) }
 .chapo{ max-width:520px; margin-bottom:28px }
@@ -37,6 +37,7 @@ h1 span{ color:var(--c1) }
 .coche a{ border-radius:12%; overflow:hidden; border:5px solid; transition:transform .25s }
 .coche a:hover{ transform:scale(1.35); z-index:2 }
 .coche img{ width:100%; height:100%; object-fit:cover }
+.coche .portrait{ grid-area:1/2/4/5; min-height:0; border-radius:12px; object-position:50% 20% }
 .coche .c1{ border-color:var(--c1) } .coche .c2{ border-color:var(--c2) } .coche .c3{ border-color:var(--c3) } .coche .c4{ border-color:var(--c4) } .coche .c5{ border-color:var(--c5) }
 
 /* Sections : titre précédé d'un petit carré du logo */
@@ -86,10 +87,7 @@ dialog[open]{ display:grid; grid-template-columns:1.4fr 1fr; gap:28px }
 .fermer{ position:absolute; top:8px; right:16px; font-size:30px; color:var(--encre) }
 
 /* Profil */
-.profil{ display:grid; grid-template-columns:260px 1fr; gap:50px; align-items:start }
-.photo{ position:relative; aspect-ratio:4/5; border-radius:12px; background:var(--voile) }
-.photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:10px }
-.sans-photo{ grid-template-columns:1fr } .sans-photo .photo{ display:none }
+
 .competences{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px; margin-bottom:30px }
 .competences dt{ font-weight:700 } .competences dd{ font-size:15px }
 .parcours{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; border-top:1px solid var(--trait); padding-top:24px }
@@ -153,7 +151,7 @@ footer img{ height:22px }
 
 /* Téléphone */
 @media (max-width:820px){
-  .ebooks{ grid-template-columns:repeat(2,1fr) } #tous-ebooks[open]{ padding:20px } .accueil,.loc,.apps,.produits,.profil,.contact,dialog[open]{ grid-template-columns:1fr }
+  .ebooks{ grid-template-columns:repeat(2,1fr) } #tous-ebooks[open]{ padding:20px } .accueil,.loc,.apps,.produits,.contact,dialog[open]{ grid-template-columns:1fr }
   .thema,.competences,.parcours{ grid-template-columns:repeat(2,1fr) }
   .apps article{ grid-template-columns:1fr }
   .barre{ flex-wrap:wrap; gap:8px 16px; padding:10px 6vw }
