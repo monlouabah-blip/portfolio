@@ -623,11 +623,46 @@ const EBOOKS = [
  ["Analyse spatiale et modélisation", "Intermédiaire à avancé", "10 000"]
 ];
 
-// Les 5 notebooks Python : [titre, niveau, prix]
+// Les 5 notebooks Python : [titre, niveau, prix, pages d'aperçu]
 const NOTEBOOKS = [
- ["Le pixel qui parle : trouver l'eau", "Débutant", "5 000"],
- ["La machine sans professeur", "Intermédiaire", "7 000"],
- ["Le modèle qui trichait", "Intermédiaire à avancé", "10 000"],
- ["Dix ans de ville, de 2015 à 2026", "Avancé", "13 000"],
- ["Le réseau de neurones au tribunal", "Expert", "15 000"]
+ ["Le pixel qui parle : trouver l'eau", "Débutant", "5 000", 4],
+ ["La machine sans professeur", "Débutant +", "7 000", 3],
+ ["Le modèle qui trichait", "Intermédiaire", "10 000", 2],
+ ["Dix ans de ville, de 2015 à 2026", "Avancé", "13 000", 2],
+ ["Le réseau de neurones au tribunal", "Expert", "15 000", 2]
+];
+
+// Fin de chaque aperçu, dans l'ordre 10 livres puis 5 notebooks : [question, accroche, ce qui attend le lecteur]
+// Les questions viennent des livres eux-mêmes ; on ne donne jamais la réponse ici.
+const FINS = [
+ ["« J'ai installé QGIS, maintenant j'ai un SIG. » Vrai ou faux ?", "Beaucoup de débutants se trompent ici. La réponse ouvre le chapitre 2, juste derrière ce flou.",
+  ["Pourquoi un fichier routes.shp envoyé seul est inutilisable", "Comment un point mesuré au centimètre peut être faux", "La mission : répondre à une mairie avec une feuille et un stylo"]],
+ ["Un degré de longitude, combien de kilomètres à Abidjan ? Et à Paris ?", "Ce n'est pas le même chiffre. Tant que tu ne sais pas pourquoi, tes surfaces peuvent être fausses.",
+  ["De combien ton point se déplace si tu te trompes de fuseau", "Le piège de « Définir la projection » dans QGIS", "La mission : quatre points perdus à Yamoussoukro, à toi de les retrouver"]],
+ ["60 points d'eau sont chargés, la case est cochée, et la carte est vide. Où sont-ils ?", "Tout le monde vit ça un jour sur QGIS. Au chapitre 2, tu comprends en une image.",
+  ["Pourquoi « 01 » et « 1 » font échouer une jointure", "De la grille toute unie à la vraie carte, clic par clic", "La mission : trouver les 19 carreaux très bâtis sans point d'eau qui marche"]],
+ ["Le département 18 vaut-il dix-huit fois le département 01 ?", "Bien sûr que non. Pourtant, des cartes le font croire tous les jours. Le chapitre 2 t'apprend à ne plus tomber dedans.",
+  ["Deux cartes, les mêmes chiffres, deux histoires opposées", "Le bon rayon pour un cercle quatre fois plus grand", "La mission : 55 carreaux ont « perdu » des maisons. La ville rétrécit-elle ?"]],
+ ["Avec des pixels de 10 m, tu verras une voiture ? Une maison ? Une route ?", "Une des trois réponses surprend. Elle décide de ce que tu peux promettre à un client.",
+  ["Quelle image choisir pour trouver l'eau, et laquelle pour les quartiers", "Comment classer une image, puis vérifier qu'elle ne ment pas", "La mission : de combien Yamoussoukro a-t-elle vraiment grandi ?"]],
+ ["ee.Number(3) + 2 : tu réponds cinq ?", "Earth Engine, lui, ne répond pas cinq. Comprends pourquoi et tu éviteras une erreur classique des débuts.",
+  ["Effacer les nuages avec une simple médiane", "L'oubli d'un seul mot qui change tes statistiques : scale", "La mission : une ville qui grandit peut-elle verdir ?"]],
+ ["0.1 + 0.2 == 0.3. Que répond Python ?", "Pas ce que tu crois. Et cette petite surprise peut fausser une comparaison dans tes données.",
+  ["Le piège de Point(6.81, -5.30), qui envoie Yamoussoukro ailleurs", "Lire une image satellite sans bloquer ton ordinateur", "La mission : un script qui refait la carte tout seul, chaque semaine"]],
+ ["60 mesures au même endroit, puis la moyenne : problème réglé ?", "C'est tentant. Le chapitre 2 te montre ce que la moyenne corrige, et ce qu'elle cache.",
+  ["Combien de façons d'écrire « forage » tu vas recevoir, et comment l'empêcher", "Trois jours sans réseau sans perdre une seule donnée", "La mission : huit erreurs cachées dans un relevé, vingt minutes pour les trouver"]],
+ ["PostGIS est installé, ta base est créée. Peut-elle déjà stocker une carte ?", "Il manque une seule ligne. Sans elle, un message d'erreur t'attend. Elle est au chapitre 2.",
+  ["Pourquoi PostGIS te laisse te tromper de SRID sans rien dire", "Un forage posé sur la limite : compté dans combien de communes ?", "La mission : trois questions du directeur, une heure avant la réunion"]],
+ ["Le centre de santé est à 400 m, derrière un lac sans pont. Es-tu dans sa zone de 500 m ?", "La carte dit une chose, tes pieds en disent une autre. Le chapitre 2 t'apprend à choisir.",
+  ["Pourquoi ta rivière calculée s'arrête au milieu d'un champ", "La belle carte de pluie dont il faut se méfier", "La mission : un seul forage à placer dans toute la ville"]],
+ ["119 hectares d'eau. Tu signes ?", "La formule est dans tous les manuels. Tu poses ce chiffre sur un lac que tu connais... et la cellule suivante fait mal.",
+  ["Le lac entier que la formule célèbre a perdu", "Une machine à 99 % de bonnes réponses qui se trompe quand même", "La carte finale de l'eau, que tu peux défendre devant une mairie"]],
+ ["Six tas, six courbes. Tu saurais donner un nom à chacun ?", "L'un d'eux est absurde : il mélange deux choses qui n'ont rien à voir. La machine ne te le dira pas.",
+  ["Les empreintes des 6 tas, pour jouer au détective", "Le contrôle qui démasque le tas absurde", "Quand utiliser cette méthode, et quand la refuser"]],
+ ["91 % de réussite. Où est la triche ?", "Le client veut signer. Toi, tu vas changer une seule règle de l'examen et regarder le score bouger.",
+  ["Le vrai score, sur des zones jamais vues", "Comment réparer le modèle au lieu de se plaindre", "La carte du doute : les endroits où il ne faut pas le croire"]],
+ ["+57 % en dix ans. Et si c'était faux ?", "Le test de l'absurde attend ce chiffre juste derrière ce flou. Après lui, tu ne regarderas plus une carte de changement pareil.",
+  ["La technique des manuels qui aggrave tout", "100 points tirés au hasard pour juger ta propre carte", "Le chiffre corrigé, avec sa marge, à dire devant la salle"]],
+ ["Forêt ou réseau de neurones : sur qui tu paries ?", "Cinq examens, les mêmes zones cachées aux deux. Note ton pari avant de tourner la page.",
+  ["Le verdict, examen par examen, et le temps de calcul de chacun", "Le code complet du réseau, à relancer sur ta propre ville", "La carte des endroits où les deux se contredisent"]]
 ];

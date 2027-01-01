@@ -51,52 +51,56 @@ v.onclick = e => { if (e.target === v) v.close(); };
 // Compétences
 $("#competences").innerHTML = COMPETENCES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
 
-// E-books : la page en montre 2, les 10 sont dans la fenêtre ; un clic ouvre les premières pages
+// E-books et notebooks : la page en montre 2, tous sont dans la fenêtre ; un clic ouvre les premières pages
 const tous = $("#tous-ebooks");
+let rang = 0, hauteur = 0;   // produit ouvert dans le lecteur, endroit où l'on était dans la liste
 $("#voir-ebooks").onclick = () => tous.showModal();
 tous.querySelector(".fermer").onclick = () => tous.close();
 tous.onclick = e => { if (e.target === tous) tous.close(); };
-EBOOKS.forEach(([titre, niveau, prix], i) => {
-  const n = String(i + 1).padStart(2, "0"), nom = `E-book ${n} : ${titre}`;
-  $("#choix-ebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
+
+// Une seule liste pour les 15 : chacun a son dossier d'aperçu, sa couverture et sa fin
+const PRODUITS = [
+  ...EBOOKS.map(([titre, niveau, prix], i) => {
+    const n = String(i + 1).padStart(2, "0"), [lues, total] = APERCUS[i];
+    return { titre, niveau, prix, lues, nom: `E-book ${n} : ${titre}`, dossier: n, image: `images/ebooks/ebook_${n}.jpg`, liste: "ebooks", detail: `${total} pages`, dans: "Dans le livre" };
+  }),
+  ...NOTEBOOKS.map(([titre, niveau, prix, lues], i) =>
+    ({ titre, niveau, prix, lues, nom: `Notebook ${i + 1} : ${titre}`, dossier: `nb${i + 1}`, image: `images/notebooks/${i + 1}.webp`, liste: "notebooks", detail: "code et images fournis", dans: "Dans le notebook" }))
+];
+PRODUITS.forEach((p, i) => {
+  $(`#choix-${p.liste}`).insertAdjacentHTML("beforeend", `<option>${p.nom}</option>`);
   const a = document.createElement("a");
   a.href = "#formation";
-  a.innerHTML = `<img src="images/ebooks/ebook_${n}.jpg" alt="Couverture : ${titre}" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span><u>Lire un aperçu</u>`;
-  a.onclick = e => { e.preventDefault(); lire(i, nom); };
-  $("#ebooks").append(a);
+  a.innerHTML = `<img src="${p.image}" alt="${p.titre}" loading="lazy"><b>${p.titre}</b><small>${p.niveau}</small><span>${p.prix} FCFA</span><u>Lire un aperçu</u>`;
+  a.onclick = e => { e.preventDefault(); hauteur = tous.scrollTop; tous.close(); lire(i); };
+  $(`#${p.liste}`).append(a);
 });
 
-// Notebooks : un clic choisit le notebook dans le formulaire
-NOTEBOOKS.forEach(([titre, niveau, prix], i) => {
-  const nom = `Notebook ${i + 1} : ${titre}`;
-  $("#choix-notebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
-  const a = document.createElement("a");
-  a.href = "#contact";
-  a.innerHTML = `<img src="images/notebooks/${i + 1}.webp" alt="Carte faite dans le notebook ${i + 1}" width="480" height="480" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span><u>Commander</u>`;
-  a.onclick = () => { tous.close(); $("#commande").elements.quoi.value = nom; };
-  $("#notebooks").append(a);
-});
-
-// Lecteur : sommaire, introduction et chapitre 1, puis la page suivante floutée et le bouton d'achat
+// Lecteur : les premières pages, puis la suite floutée avec une question et le bouton d'achat
 const lecteur = $("#lecteur");
-let choisi = "";
-function lire(i, nom) {
-  const [titre, , prix] = EBOOKS[i], [lues, total] = APERCUS[i], n = String(i + 1).padStart(2, "0");
-  choisi = nom;
-  $("#lecteur-titre").textContent = titre;
-  $("#lecteur-prix").innerHTML = `<b>${prix} FCFA</b> ${total} pages`;
-  $("#lecteur-pages").innerHTML = Array.from({ length: lues }, (_, k) =>
-    `<img src="images/apercus/${n}/${k + 1}.webp" alt="${titre}, page ${k + 1} de l'aperçu" width="904" height="1276" loading="lazy">`).join("") +
-    `<div class="suite"><img src="images/apercus/${n}/${lues + 1}.webp" alt="" width="904" height="1276" loading="lazy">
-      <div><h3>La suite est dans le livre</h3><p>Tu as lu l'introduction et le chapitre 1. Le livre complet fait ${total} pages.</p><a href="#contact" class="acheter">Acheter, ${prix} FCFA</a></div></div>`;
-  tous.close(); lecteur.showModal(); $("#lecteur-pages").scrollTop = 0;
+function lire(i) {
+  rang = (i + PRODUITS.length) % PRODUITS.length;
+  const p = PRODUITS[rang], [question, accroche, points] = FINS[rang], apres = PRODUITS[(rang + 1) % PRODUITS.length];
+  const page = k => `images/apercus/${p.dossier}/${k}.webp`;
+  $("#lecteur-titre").textContent = p.titre;
+  $("#lecteur-prix").innerHTML = `<b>${p.prix} FCFA</b> <small>${p.detail}</small>`;
+  $("#lecteur-pages").innerHTML = Array.from({ length: p.lues }, (_, k) => `<img src="${page(k + 1)}" alt="${p.titre}, page ${k + 1} de l'aperçu">`).join("") +
+    `<div class="suite"><img src="${page(p.lues + 1)}" alt="">
+      <div><h3>${question}</h3><p>${accroche}</p><b>${p.dans} :</b><ul>${points.map(t => `<li>${t}</li>`).join("")}</ul>
+      <a href="#contact" class="acheter">Lire la suite : ${p.prix.replace(" ", "\u00a0")}\u00a0FCFA</a><button class="apres">Feuilleter aussi : ${apres.titre}</button></div></div>`;
+  if (!lecteur.open) lecteur.showModal();
+  $("#lecteur-pages").scrollTop = 0;
 }
 $("#lecteur-fermer").onclick = () => lecteur.close();
-$("#lecteur-retour").onclick = () => { lecteur.close(); tous.showModal(); };
+$("#lecteur-retour").onclick = () => { lecteur.close(); tous.showModal(); tous.scrollTop = hauteur; };
+$("#avant").onclick = () => lire(rang - 1);
+$("#apres").onclick = () => lire(rang + 1);
 lecteur.onclick = e => {
   if (e.target === lecteur) lecteur.close();
-  if (e.target.closest(".acheter")) { lecteur.close(); $("#commande").elements.quoi.value = choisi; }
+  if (e.target.closest(".apres")) lire(rang + 1);
+  if (e.target.closest(".acheter")) { lecteur.close(); $("#commande").elements.quoi.value = PRODUITS[rang].nom; }
 };
+lecteur.onkeydown = e => { if (e.key === "ArrowLeft") lire(rang - 1); if (e.key === "ArrowRight") lire(rang + 1); };
 
 $("#lien-formation").onclick = () => { $("#commande").elements.quoi.value = "Formation IA"; };
 

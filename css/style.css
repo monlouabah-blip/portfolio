@@ -120,8 +120,12 @@ dialog[open]{ display:grid; grid-template-columns:1.4fr 1fr; gap:28px }
 .lecteur-haut b{ flex:1; text-align:center; line-height:1.2; color:var(--encre) } .lecteur-haut button{ color:var(--c1); font-size:15px; white-space:nowrap } #lecteur-fermer{ font-size:28px; line-height:1 }
 #lecteur-pages{ overflow-y:auto; background:var(--voile); padding:18px }
 #lecteur-pages img{ display:block; width:100%; max-width:640px; height:auto; margin:0 auto 16px; background:#fff; box-shadow:0 2px 10px rgba(26,26,46,.15) }
-.suite{ position:relative } .suite>div{ position:absolute; top:12%; left:50%; transform:translateX(-50%); width:min(400px,88%); padding:24px; border-radius:10px; background:#fff; text-align:center; box-shadow:0 8px 30px rgba(26,26,46,.25) }
-.suite p{ margin:8px 0 18px } .suite h3{ color:var(--c1) }
+/* La page floutée se cale derrière la carte : l'aperçu s'arrête juste après le bouton */
+.suite{ position:relative; display:grid; max-width:640px; margin:0 auto } #lecteur-pages .suite img{ position:absolute; inset:0; height:100%; object-fit:cover; object-position:top; margin:0 }
+.suite>div{ position:relative; justify-self:center; width:min(460px,90%); margin:34px 0; padding:26px; border-radius:10px; background:#fff; box-shadow:0 8px 30px rgba(26,26,46,.25) }
+.suite h3{ color:var(--c1); font-size:22px; line-height:1.25; margin:0 } .suite p{ margin:10px 0 16px } .suite ul{ margin:8px 0 20px; padding-left:20px; line-height:1.4 } .suite li{ margin-bottom:7px } .suite li::marker{ color:var(--c2) }
+.suite .acheter{ display:block; text-align:center } .apres{ display:block; width:100%; margin-top:14px; color:var(--c2); font-size:14px; text-align:center; text-decoration:underline }
+#avant,#apres{ width:42px; height:42px; flex:none; border-radius:50%; background:var(--voile); color:var(--c1); font-size:26px; line-height:1; text-align:center } #lecteur-prix{ flex:1 } #lecteur-prix{ line-height:1.25 } #lecteur-prix b{ white-space:nowrap }
 .acheter{ display:inline-block; padding:10px 18px; border-radius:6px; background:var(--c1); color:#fff; font-weight:700; text-decoration:none }
 .produits{ display:grid; grid-template-columns:1.7fr 1fr; gap:24px }
 .produits article{ background:#fff; border-radius:10px; padding:18px }
