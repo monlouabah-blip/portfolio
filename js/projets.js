@@ -538,6 +538,74 @@ const THEMATIQUES = [
    "Courbes de niveau",
    "Relief"
   ]
+ },
+ {
+  "theme": "Atlas régional",
+  "titre": "La région de la Bagoué",
+  "fichier": "T15_region_bagoue",
+  "mission": "Rassembler sur une seule carte les villages, les centres de santé, les routes, les cours d'eau et les limites de la région. Travail de groupe (Groupe 3).",
+  "chiffres": [
+   [
+    "3",
+    "départements : Boundiali, Kouto, Tengréla"
+   ],
+   [
+    "14",
+    "sous-préfectures"
+   ],
+   [
+    "2026",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "Travail de groupe",
+   "Atlas de la Bagoué"
+  ]
+ },
+ {
+  "theme": "Population",
+  "titre": "Densité de population de la Bagoué",
+  "fichier": "T16_densite_population_bagoue",
+  "mission": "Comparer le peuplement des sous-préfectures en 5 classes, du clair au foncé. Travail de groupe (Groupe 3).",
+  "chiffres": [
+   [
+    "15 – 70",
+    "habitants par km²"
+   ],
+   [
+    "14",
+    "sous-préfectures comparées"
+   ]
+  ],
+  "outils": [
+   "Travail de groupe",
+   "Carte choroplèthe"
+  ]
+ },
+ {
+  "theme": "Santé",
+  "titre": "Équipements sanitaires du département de Boundiali",
+  "fichier": "T17_sante_boundiali",
+  "mission": "Situer chaque équipement de santé selon son type, avec les villages et les routes qui y mènent. Travail de groupe (Groupe 3).",
+  "chiffres": [
+   [
+    "6",
+    "types d'équipements en légende"
+   ],
+   [
+    "5",
+    "sous-préfectures"
+   ],
+   [
+    "2026",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "Travail de groupe",
+   "Atlas de la Bagoué"
+  ]
  }
 ];
 
