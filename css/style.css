@@ -161,3 +161,15 @@ footer img{ height:22px }
   .contact{ padding:30px }
 }
 .produits .chiffres{ grid-template-columns:repeat(3,1fr) }
+
+/* Ouverture : les 7 carrés du logo se posent un par un, le nom se dévoile, puis le voile blanc s'efface (2,3 s en tout).
+   Le voile laisse passer les clics : il ne bloque jamais la page. */
+#ouverture{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:#fff; pointer-events:none; animation:voile .45s 1.85s ease-in forwards }
+#ouverture svg{ width:min(560px,78vw); overflow:visible }
+#ouverture rect{ transform-box:fill-box; transform-origin:center; animation:pose .45s calc(.1s + var(--n)*.11s) cubic-bezier(.2,1.5,.4,1) backwards }
+#ouverture path{ animation:nom .6s .95s ease-out backwards }
+@keyframes pose{ from{ opacity:0; transform:translateY(-26px) scale(.3) } }
+@keyframes nom{ from{ clip-path:inset(0 100% 0 0) } to{ clip-path:inset(0) } }
+@keyframes voile{ to{ opacity:0; visibility:hidden } }
+@media (prefers-reduced-motion:reduce){ #ouverture{ display:none } }
+@media print{ #ouverture{ display:none } }
