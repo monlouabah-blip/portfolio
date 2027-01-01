@@ -189,7 +189,7 @@ const APPS = [
  {
   "titre": "Atlas de la géomatique de la santé",
   "image": "app_atlas_sante",
-  "texte": "Atlas interactif du paludisme par district sanitaire en Côte d'Ivoire, pour 2020 et 2024 : incidence, évolution, nombre de cas et femmes protégées. Données et cartes téléchargeables.",
+  "texte": "Atlas interactif du paludisme par district sanitaire en Côte d'Ivoire, pour 2020 et 2024 : incidence, évolution des cas, nombre de cas et prévention chez la femme enceinte. Données et cartes téléchargeables.",
   "chiffres": [
    [
     "113",
@@ -205,7 +205,8 @@ const APPS = [
    "Limites ONUSIDA 2023",
    "HTML / CSS / JS"
   ],
-  "etat": "En local"
+  "etat": "En ligne",
+  "lien": "https://monlouabah-blip.github.io/atlas-sante/"
  },
  {
   "titre": "AÉROSCOPE CI",
