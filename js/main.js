@@ -26,9 +26,11 @@ montrer(0);
 // Applis et sites
 $("#apps").innerHTML = APPS.map(a => `
   <article>
-    <div class="capture"><img src="images/apps/${a.image}.jpg" alt="Capture : ${a.titre}" loading="lazy" onerror="this.src='images/geotik-web.svg';this.className='logo-seul';this.onerror=null"></div>
-    <div><em>${a.etat}</em><h3>${a.titre}</h3><p>${a.texte}</p>${pastilles(a.outils)}${a.lien ? `<a class="ouvrir" href="${a.lien}" target="_blank" rel="noopener">Ouvrir l'appli</a>` : ""}</div>
+    <${a.lien ? `a href="${a.lien}" target="_blank" rel="noopener"` : "div"} class="capture"><img src="images/apps/${a.image}.jpg" alt="Capture : ${a.titre}" loading="lazy" onerror="this.src='images/geotik-web.svg';this.className='logo-seul';this.onerror=null"></${a.lien ? "a" : "div"}>
+    <div><em>${a.etat}</em><h3>${a.titre}</h3><p>${a.texte}</p>${pastilles(a.outils)}${a.lien ? `<a class="ouvrir" href="${a.lien}" target="_blank" rel="noopener">Ouvrir l'appli</a>` : ""}${a.ecrire ? `<a class="ouvrir" href="#contact" data-quoi="${a.ecrire}">M'écrire pour en savoir plus</a>` : ""}</div>
   </article>`).join("");
+// Projet sans lien public : le bouton mène au formulaire, déjà rempli
+$("#apps").onclick = e => { const l = e.target.closest("[data-quoi]"); if (l) $("#commande").elements.quoi.value = l.dataset.quoi; };
 
 // Cartes thématiques + visionneuse
 $("#thema").innerHTML = THEMATIQUES.map((p, i) => `
@@ -49,14 +51,18 @@ v.onclick = e => { if (e.target === v) v.close(); };
 // Compétences
 $("#competences").innerHTML = COMPETENCES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
 
-// E-books : une carte par guide ; un clic choisit l'e-book dans le formulaire
+// E-books : la page en montre 2, les 10 sont dans la fenêtre ; un clic choisit l'e-book dans le formulaire
+const tous = $("#tous-ebooks");
+$("#voir-ebooks").onclick = () => tous.showModal();
+tous.querySelector(".fermer").onclick = () => tous.close();
+tous.onclick = e => { if (e.target === tous) tous.close(); };
 EBOOKS.forEach(([titre, niveau, prix], i) => {
   const n = String(i + 1).padStart(2, "0"), nom = `E-book ${n} : ${titre}`;
   $("#choix-ebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
   const a = document.createElement("a");
   a.href = "#contact";
   a.innerHTML = `<img src="images/ebooks/ebook_${n}.jpg" alt="Couverture : ${titre}" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span>`;
-  a.onclick = () => { $("#commande").elements.quoi.value = nom; };
+  a.onclick = () => { tous.close(); $("#commande").elements.quoi.value = nom; };
   $("#ebooks").append(a);
 });
 

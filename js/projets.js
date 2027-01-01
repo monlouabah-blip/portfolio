@@ -183,7 +183,8 @@ const APPS = [
    "Sentinel-2",
    "FastAPI"
   ],
-  "etat": "Fini"
+  "etat": "Accès sur demande",
+  "ecrire": "Îlots de chaleur : en savoir plus"
  },
  {
   "titre": "Atlas de la géomatique de la santé",
