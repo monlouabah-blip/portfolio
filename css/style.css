@@ -52,7 +52,7 @@ h3{ font-size:21px; line-height:1.3; margin-bottom:8px }
 .loc{ display:grid; grid-template-columns:1.25fr 1fr; gap:40px; align-items:start }
 .loc figure{ border:1px solid var(--trait); border-radius:10px; padding:10px; background:#fff }
 .loc figure img{ width:100%; max-height:720px; object-fit:contain }
-.vignettes{ display:flex; gap:10px; margin-bottom:26px }
+.vignettes{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px }
 .vignettes img{ width:78px; height:78px; object-fit:cover; border-radius:10px; cursor:pointer; opacity:.55; border:3px solid transparent }
 .vignettes img.actif{ opacity:1; border-color:var(--c2) }
 .chiffres{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0 }

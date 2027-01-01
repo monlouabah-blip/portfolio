@@ -5,7 +5,7 @@ const chiffres = l => `<dl class="chiffres">${l.map(([n, t]) => `<div><dt>${n}</
 
 // Accueil : 7 cartes posées en coche, comme les 7 carrés du logo (même couleur de bord)
 const COCHE = [[1, 3, "c3"], [2, 4, "c2"], [3, 5, "c1"], [4, 4, "c2"], [5, 3, "c3"], [6, 2, "c4"], [7, 1, "c5"]];
-const tuiles = [...LOCALISATION.map(p => [p, "#localisation"]), ...THEMATIQUES.map(p => [p, "#cartes"])];
+const tuiles = [...LOCALISATION.slice(0, 4).map(p => [p, "#localisation"]), ...THEMATIQUES.slice(0, 3).map(p => [p, "#cartes"])];
 $("#coche").innerHTML = COCHE.map(([c, r, coul], i) => {
   const [p, lien] = tuiles[i];
   return `<a class="${coul}" style="grid-area:${r}/${c}" href="${lien}" title="${p.titre}"><img src="vignettes/${p.fichier}.jpg" alt="${p.titre}"></a>`;

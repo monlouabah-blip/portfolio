@@ -117,6 +117,52 @@ const LOCALISATION = [
    "UTM 30N"
   ],
   "onglet": "Davo"
+ },
+ {
+  "theme": "Localisation",
+  "titre": "Ville d'Agboville",
+  "fichier": "L6_localisation_ville_agboville",
+  "mission": "Situer une ville en trois étapes : les départements de Côte d'Ivoire, le département d'Agboville, puis la ville avec ses quartiers nommés, ses routes bitumées ou non et le chemin de fer.",
+  "chiffres": [
+   [
+    "3",
+    "niveaux, du pays à la ville"
+   ],
+   [
+    "A4",
+    "format portrait"
+   ],
+   [
+    "2024",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "CNTIG 2014",
+   "Limites de quartiers"
+  ],
+  "onglet": "Agboville"
+ },
+ {
+  "theme": "Localisation",
+  "titre": "Ville de Dabou",
+  "fichier": "L7_localisation_ville_dabou",
+  "mission": "Situer la ville de Dabou : les départements de Côte d'Ivoire, le département et ses sous-préfectures, puis la ville avec ses quartiers nommés et ses routes bitumées ou non.",
+  "chiffres": [
+   [
+    "3",
+    "niveaux, du pays à la ville"
+   ],
+   [
+    "A4",
+    "format portrait"
+   ]
+  ],
+  "outils": [
+   "Limites de quartiers",
+   "Réseau routier"
+  ],
+  "onglet": "Dabou"
  }
 ];
 
@@ -378,6 +424,119 @@ const THEMATIQUES = [
    "ArcGIS Pro",
    "Zones tampons",
    "Requêtes spatiales"
+  ]
+ },
+ {
+  "theme": "Relief",
+  "titre": "Hypsométrie du bassin versant de Sakassou",
+  "fichier": "T10_hypsometrie_sakassou",
+  "mission": "Classer les altitudes du bassin versant à partir d'un modèle de terrain, avec le réseau hydrographique et l'exutoire.",
+  "chiffres": [
+   [
+    "174 – 420 m",
+    "altitudes du bassin"
+   ],
+   [
+    "4",
+    "classes d'altitude"
+   ],
+   [
+    "5",
+    "ordres de cours d'eau"
+   ]
+  ],
+  "outils": [
+   "SRTM",
+   "Bassin versant"
+  ]
+ },
+ {
+  "theme": "Hydrologie",
+  "titre": "Réseau hydrographique du bassin de Sakassou",
+  "fichier": "T11_hydrographie_sakassou",
+  "mission": "Extraire les cours d'eau du relief, les classer par ordre et délimiter le bassin versant jusqu'à son exutoire.",
+  "chiffres": [
+   [
+    "5",
+    "ordres de cours d'eau"
+   ],
+   [
+    "2024",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "SRTM",
+   "Ordre des cours d'eau",
+   "Bassin versant"
+  ]
+ },
+ {
+  "theme": "Relief",
+  "titre": "Pentes du département de Botro",
+  "fichier": "T12_pente_botro",
+  "mission": "Calculer la pente à partir d'un modèle de terrain et la ranger en 4 classes, du plat au plus raide.",
+  "chiffres": [
+   [
+    "0 – 47 %",
+    "pentes du département"
+   ],
+   [
+    "4",
+    "classes de pente"
+   ],
+   [
+    "2024",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "SRTM",
+   "Calcul de pente"
+  ]
+ },
+ {
+  "theme": "Hydrologie",
+  "titre": "Densité de drainage du département de Botro",
+  "fichier": "T13_densite_drainage_botro",
+  "mission": "Mesurer la longueur de cours d'eau par kilomètre carré, pour voir où l'eau se concentre.",
+  "chiffres": [
+   [
+    "538 m/km²",
+    "densité la plus forte"
+   ],
+   [
+    "4",
+    "classes de densité"
+   ],
+   [
+    "2024",
+    "année de réalisation"
+   ]
+  ],
+  "outils": [
+   "SRTM",
+   "Densité de lignes"
+  ]
+ },
+ {
+  "theme": "Relief",
+  "titre": "Courbes de niveau du nord de Bouaké",
+  "fichier": "T14_courbes_niveau_bouake",
+  "mission": "Représenter le relief par des courbes de niveau, avec les courbes maîtresses plus épaisses et leur altitude écrite.",
+  "chiffres": [
+   [
+    "10 m",
+    "entre deux courbes"
+   ],
+   [
+    "50 m",
+    "entre deux courbes maîtresses"
+   ]
+  ],
+  "outils": [
+   "Courbes de niveau",
+   "Relief"
   ]
  }
 ];
