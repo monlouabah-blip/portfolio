@@ -1,0 +1,76 @@
+// Remplit la page à partir de projets.js
+const $ = s => document.querySelector(s);
+const pastilles = l => `<div class="pastilles">${l.map(o => `<span>${o}</span>`).join("")}</div>`;
+const chiffres = l => `<dl class="chiffres">${l.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl>`;
+
+// Accueil : 7 cartes posées en coche, comme les 7 carrés du logo (même couleur de bord)
+const COCHE = [[1, 3, "c3"], [2, 4, "c2"], [3, 5, "c1"], [4, 4, "c2"], [5, 3, "c3"], [6, 2, "c4"], [7, 1, "c5"]];
+const tuiles = [...LOCALISATION.map(p => [p, "#localisation"]), ...THEMATIQUES.map(p => [p, "#cartes"])];
+$("#coche").innerHTML = COCHE.map(([c, r, coul], i) => {
+  const [p, lien] = tuiles[i];
+  return `<a class="${coul}" style="grid-area:${r}/${c}" href="${lien}" title="${p.titre}"><img src="vignettes/${p.fichier}.jpg" alt="${p.titre}"></a>`;
+}).join("");
+
+// Cartes de localisation : une grande carte, des vignettes pour changer
+function montrer(i) {
+  const p = LOCALISATION[i];
+  $("#loc-img").alt = `Carte : ${p.titre}`;
+  $("#loc-img").src = `cartes/${p.fichier}.jpg`;
+  $("#loc-texte").innerHTML = `<h3>Carte ${i + 1} · ${p.titre}</h3><p>${p.mission}</p>${chiffres(p.chiffres)}${pastilles(p.outils)}`;
+  document.querySelectorAll("#vignettes img").forEach((v, j) => v.classList.toggle("actif", j === i));
+}
+$("#vignettes").innerHTML = LOCALISATION.map((p, i) => `<button data-i="${i}" title="${p.onglet}"><img src="vignettes/${p.fichier}.jpg" alt="${p.onglet}"></button>`).join("");
+$("#vignettes").onclick = e => { const b = e.target.closest("button"); if (b) montrer(+b.dataset.i); };
+montrer(0);
+
+// Applis et sites
+$("#apps").innerHTML = APPS.map(a => `
+  <article>
+    <div class="capture"><img src="images/apps/${a.image}.jpg" alt="Capture : ${a.titre}" loading="lazy" onerror="this.src='images/geotik-web.svg';this.className='logo-seul';this.onerror=null"></div>
+    <div><em>${a.etat}</em><h3>${a.titre}</h3><p>${a.texte}</p>${pastilles(a.outils)}${a.lien ? `<a class="ouvrir" href="${a.lien}" target="_blank" rel="noopener">Ouvrir l'appli</a>` : ""}</div>
+  </article>`).join("");
+
+// Cartes thématiques + visionneuse
+$("#thema").innerHTML = THEMATIQUES.map((p, i) => `
+  <button data-i="${i}"><img src="vignettes/${p.fichier}.jpg" alt="" loading="lazy">
+    <em>${p.theme}</em><b>${p.titre}</b><span>${p.chiffres[0][0]} ${p.chiffres[0][1]}</span></button>`).join("");
+const v = $("#visionneuse");
+$("#thema").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = THEMATIQUES[+b.dataset.i];
+  $("#v-img").alt = `Carte : ${p.titre}`;
+  $("#v-img").src = `cartes/${p.fichier}.jpg`;
+  $("#v-texte").innerHTML = `<em>${p.theme}</em><h3>${p.titre}</h3><p>${p.mission}</p>${chiffres(p.chiffres)}${pastilles(p.outils)}`;
+  v.showModal();
+};
+v.querySelector(".fermer").onclick = () => v.close();
+v.onclick = e => { if (e.target === v) v.close(); };
+
+// Compétences
+$("#competences").innerHTML = COMPETENCES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+
+// E-books : une carte par guide ; un clic choisit l'e-book dans le formulaire
+EBOOKS.forEach(([titre, niveau, prix], i) => {
+  const n = String(i + 1).padStart(2, "0"), nom = `E-book ${n} : ${titre}`;
+  $("#choix-ebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
+  const a = document.createElement("a");
+  a.href = "#contact";
+  a.innerHTML = `<img src="images/ebooks/ebook_${n}.jpg" alt="Couverture : ${titre}" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span>`;
+  a.onclick = () => { $("#commande").elements.quoi.value = nom; };
+  $("#ebooks").append(a);
+});
+
+$("#lien-formation").onclick = () => { $("#commande").elements.quoi.value = "Formation IA"; };
+
+// Commande : le formulaire prépare le message et ouvre WhatsApp (aucun serveur, rien n'est enregistré)
+const WHATSAPP = "2250779218882"; // ton numéro au format international, sans le +
+$("#commande").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const texte = `Bonjour, je suis ${f.get("nom")}.\nJe voudrais : ${f.get("quoi")}.` +
+    (f.get("zone") ? `\nFilière et zone d'étude : ${f.get("zone")}` : "") +
+    (f.get("message") ? `\n${f.get("message")}` : "");
+  const lien = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
+  $("#commande-lien").href = lien; $("#commande-note").hidden = false;
+  window.open(lien, "_blank", "noopener");
+};

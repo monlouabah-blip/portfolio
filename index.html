@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GéoTik · BAH Oulai Hénoc Monloua · Géomaticien</title>
+  <meta name="description" content="Cartes de localisation pour mémoires et rapports, applis de collecte terrain, atlas interactifs et e-books de géomatique. BAH Oulai Hénoc Monloua, géomaticien à Abidjan.">
+  <link rel="canonical" href="https://monlouabah-blip.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GéoTik · BAH Oulai Hénoc Monloua, géomaticien">
+  <meta property="og:description" content="Cartes de localisation pour mémoires et rapports, applis de collecte terrain, atlas interactifs et e-books de géomatique. BAH Oulai Hénoc Monloua, géomaticien à Abidjan.">
+  <meta property="og:url" content="https://monlouabah-blip.github.io/portfolio/">
+  <meta property="og:image" content="https://monlouabah-blip.github.io/portfolio/images/partage.jpg">
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="barre">
+    <a href="#haut"><img class="logo" src="images/geotik-web.svg" alt="GéoTik"></a>
+    <nav><a href="#localisation">Localisation</a><a href="#applis">Applis</a><a href="#cartes">Cartes</a><a href="#formation">Formation</a><a href="#profil">Profil</a><a class="cta" href="#contact">Commander</a></nav>
+  </header>
+
+  <main id="haut">
+    <!-- 1. Accueil : texte + cartes posées en coche, comme le logo -->
+    <section class="accueil">
+      <div>
+        <p class="sur-titre">BAH Oulai Hénoc Monloua · géomaticien · Abidjan</p>
+        <h1>Ta zone d'étude,<br><span>bien située.</span></h1>
+        <p class="chapo">Je fais des cartes de localisation pour les mémoires et les rapports, des applis de collecte terrain et des atlas interactifs. Master 2 TEL-SIG au CURAT (UFHB).</p>
+        <a class="btn" href="#localisation">Voir les cartes</a>
+        <a class="btn clair" href="#contact">Commander une carte</a>
+        <a class="btn clair" href="Portfolio_BAH_Henoc_geomaticien.pdf" target="_blank">Portfolio en PDF</a>
+      </div>
+      <div class="coche" id="coche"></div>
+    </section>
+
+    <!-- 2. Cartes de localisation : une grande carte + vignettes -->
+    <section id="localisation" class="bloc">
+      <h2><i></i>Cartes de localisation</h2>
+      <p class="intro">Du pays à la zone étudiée. Clique sur une vignette.</p>
+      <div class="loc">
+        <figure><img id="loc-img" alt=""></figure>
+        <div>
+          <div class="vignettes" id="vignettes"></div>
+          <div id="loc-texte"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Applis et sites -->
+    <section id="applis" class="bloc teinte">
+      <h2><i></i>Applis et sites</h2>
+      <p class="intro">Des outils qui servent sur le terrain et dans les bureaux.</p>
+      <!-- CAPTURES : mets tes captures dans images/apps/ (noms dans js/projets.js) -->
+      <div class="apps" id="apps"></div>
+    </section>
+
+    <!-- 4. Cartes thématiques -->
+    <section id="cartes" class="bloc">
+      <h2><i></i>Cartes thématiques</h2>
+      <p class="intro">Atlas, géologie, télédétection et agro-industrie. Clique pour ouvrir en grand.</p>
+      <div class="thema" id="thema"></div>
+    </section>
+
+    <!-- 5. E-books et formation -->
+    <section id="formation" class="bloc teinte">
+      <h2><i></i>E-books et formation</h2>
+      <p class="intro">Pour apprendre la géomatique et l'IA à ton rythme. Touche un e-book pour le commander.</p>
+      <h3 class="sous">Collection GEOTIK : 10 e-books de géomatique</h3>
+      <div id="ebooks" class="ebooks"></div>
+      <p class="pack"><b>Pack intégral, les 10 e-books :</b> 35 000 FCFA au lieu de 52 000 FCFA. Un extrait gratuit (introduction et chapitre 1) est prévu pour chaque e-book.</p>
+      <div class="produits">
+        <article>
+          <div class="capture"><img src="images/formation_ia.jpg" alt="Affiche de la formation" onerror="this.parentNode.remove()"></div>
+          <em>Formation · débutants</em>
+          <h3>Initiation à l'IA pour vos études</h3>
+          <p>Utiliser l'IA générative pour mieux comprendre, réviser et préparer ses travaux, sans se faire piéger.</p>
+          <dl class="chiffres"><div><dt>2 h</dt><dd>de formation</dd></div><div><dt>6</dt><dd>modules courts</dd></div><div><dt>10</dt><dd>places au maximum</dd></div></dl>
+          <ol class="modules"><li>Comprendre l'IA générative</li><li>Bien demander</li><li>L'IA pour les cours</li><li>L'IA pour les exposés</li><li>L'IA pour le mémoire</li><li>Règles d'or et quiz final</li></ol>
+          <p>Prix et dates : <a href="#contact" id="lien-formation">demande-les par le formulaire</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Profil -->
+    <section id="profil" class="bloc profil">
+      <div class="photo"><img src="images/photo.jpg" alt="BAH Oulai Hénoc Monloua" onerror="this.closest('.profil').classList.add('sans-photo')"></div>
+      <div>
+        <h2><i></i>Profil</h2>
+        <p class="intro">Master 2 Télédétection et SIG, option Climat, Environnement et Développement durable, au CURAT (Université Félix Houphouët-Boigny). J'aime automatiser : de la collecte terrain avec QField au traitement satellite dans Google Earth Engine, jusqu'aux bases de données spatiales et aux applis web cartographiques. Mémoire en cours : les polluants de l'air (NO₂, CO, PM2,5) sur les 10 districts sanitaires d'Abidjan, 2020–2025. Langues : français (courant), anglais (B1).</p>
+        <dl class="competences" id="competences"></dl>
+        <div class="parcours">
+          <div><h3>Formation</h3><p><b>2026 – 2027</b> Master 2 TEL-SIG, CURAT</p><p><b>2025 – 2026</b> Master 1 TEL-SIG, CURAT</p><p><b>2022 – 2025</b> Licence de géographie humaine (environnement, risques et catastrophes naturelles), Université Alassane Ouattara, Bouaké</p></div>
+          <div><h3>Engagements</h3><p><b>2026</b> Preneur de notes, Commission Base de données et Annuaire, Réseau des Anciens du CURAT</p></div>
+          <div><h3>Formations suivies</h3><p><b>Mai 2025</b> ArcGIS Pro, CCNTS</p><p><b>Nov. 2024</b> Cartographie et télédétection, CCNTS</p></div>
+        </div>
+        <div class="phares">
+          <h3>Projets phares</h3>
+          <a href="#applis"><b>Îlots de chaleur et priorité de reboisement</b>Appli Earth Engine : points chauds de 5 villes et lieux où planter en premier (nov. 2026).</a>
+          <a href="#cartes"><b>Zones favorables à l'extension de la canne à sucre</b>Pour Sucreivoire SA : 175 zones favorables, soit 1 157,65 ha, surtout au sud de l'exploitation (juin 2026).</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Commande : le formulaire ouvre WhatsApp avec le message déjà écrit (js/main.js) -->
+    <section id="contact" class="contact">
+      <div>
+        <h2>Une carte pour ton mémoire ?</h2>
+        <p>Histoire, sociologie, géographie ou une autre filière : donne-moi ta zone d'étude, je te fais une carte propre, avec légende complète, échelle, sources et nord.</p>
+        <ol class="offres">
+          <li><b>Carte de localisation</b>pays, région, zone d'étude, en image HD et en PDF</li>
+          <li><b>Carte thématique</b>à partir de données ANStat, OSM ou satellite</li>
+          <li><b>Appli de collecte terrain</b>formulaire QField, base de données, carte web</li>
+        </ol>
+        <p class="coords">E-mail : <a href="mailto:monlouabah@gmail.com">monlouabah@gmail.com</a> · <a href="Portfolio_BAH_Henoc_geomaticien.pdf" target="_blank">Portfolio en PDF</a></p>
+      </div>
+      <form id="commande" class="commande">
+        <h3>Commander</h3>
+        <label>Ton nom<input name="nom" required autocomplete="name"></label>
+        <label>Ce que tu veux<select name="quoi" required>
+          <option>Carte de localisation</option><option>Carte thématique</option><option>Appli de collecte terrain</option>
+          <optgroup id="choix-ebooks" label="E-books"></optgroup><option>Pack des 10 e-books</option><option>Formation IA</option></select></label>
+        <label>Ta filière et ta zone d'étude<input name="zone" placeholder="ex. Sociologie, commune de Yopougon"></label>
+        <label>Ton message<textarea name="message" rows="3" placeholder="Délai, format, questions…"></textarea></label>
+        <button type="submit">Envoyer sur WhatsApp</button>
+        <p id="commande-note" class="note" hidden>Si WhatsApp ne s'ouvre pas, <a id="commande-lien" target="_blank" rel="noopener">touche ici</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer><img src="images/geotik-web.svg" alt="GéoTik"> © 2027 BAH Oulai Hénoc Monloua · Abidjan</footer>
+
+  <dialog id="visionneuse">
+    <button class="fermer" aria-label="Fermer">×</button>
+    <img id="v-img" alt="">
+    <div id="v-texte"></div>
+  </dialog>
+
+  <script src="js/projets.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

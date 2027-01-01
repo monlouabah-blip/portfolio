@@ -1,0 +1,148 @@
+/* Couleurs et police reprises du logo GéoTik (images/geotik.svg) */
+@font-face{ font-family:"Source Sans 3"; font-weight:400; font-display:swap; src:url(../polices/source-sans-3-latin-400-normal.woff2) format("woff2") }
+@font-face{ font-family:"Source Sans 3"; font-weight:600; font-display:swap; src:url(../polices/source-sans-3-latin-600-normal.woff2) format("woff2") }
+@font-face{ font-family:"Source Sans 3"; font-weight:700; font-display:swap; src:url(../polices/source-sans-3-latin-700-normal.woff2) format("woff2") }
+:root{ --c1:#4d2a6b; --c2:#8856a7; --c3:#8c96c6; --c4:#9ebcda; --c5:#bfd3e6; --encre:#1a1a2e;
+  --texte:rgba(26,26,46,.74); --voile:rgba(191,211,230,.28); --trait:rgba(140,150,198,.35); }
+*{ box-sizing:border-box; margin:0 }
+html{ scroll-behavior:smooth }
+section[id]{ scroll-margin-top:70px }
+body{ font:17px/1.6 "Source Sans 3", Arial, sans-serif; color:var(--texte); background:#fff }
+img{ display:block; max-width:100% }
+a{ color:var(--c1) }
+h1,h2,h3,b,dt{ color:var(--encre) }
+button{ font:inherit; cursor:pointer; text-align:left; border:0; background:none; padding:0 }
+.vide{ color:var(--c3); font-style:italic }
+
+/* Barre du haut */
+.barre{ position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+  padding:14px 6vw; background:#fff; border-bottom:1px solid var(--trait) }
+.logo{ height:36px }
+nav a{ margin-left:26px; text-decoration:none; color:var(--encre); font-weight:600 }
+nav a:hover{ color:var(--c2) }
+nav .cta{ padding:8px 18px; border-radius:6px; background:var(--c1); color:#fff }
+
+/* Accueil */
+.accueil{ display:grid; grid-template-columns:1fr 1.35fr; gap:5vw; align-items:center; padding:70px 6vw 80px }
+.sur-titre{ font-weight:600; color:var(--c2); letter-spacing:.04em }
+h1{ font-size:clamp(40px,5vw,66px); line-height:1.05; margin:14px 0 20px }
+h1 span{ color:var(--c1) }
+.chapo{ max-width:520px; margin-bottom:28px }
+.btn{ display:inline-block; padding:12px 24px; margin:0 10px 10px 0; border-radius:6px; background:var(--c1); color:#fff;
+  text-decoration:none; font-weight:600 }
+.btn.clair{ background:none; color:var(--c1); box-shadow:inset 0 0 0 2px var(--c1) }
+
+/* La coche : grille 7 × 5, chaque carte à la place d'un carré du logo */
+.coche{ display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(5,1fr); gap:8px; aspect-ratio:7/5 }
+.coche a{ border-radius:12%; overflow:hidden; border:5px solid; transition:transform .25s }
+.coche a:hover{ transform:scale(1.35); z-index:2 }
+.coche img{ width:100%; height:100%; object-fit:cover }
+.coche .c1{ border-color:var(--c1) } .coche .c2{ border-color:var(--c2) } .coche .c3{ border-color:var(--c3) } .coche .c4{ border-color:var(--c4) } .coche .c5{ border-color:var(--c5) }
+
+/* Sections : titre précédé d'un petit carré du logo */
+.bloc{ padding:70px 6vw }
+.teinte{ background:var(--voile) }
+h2{ display:flex; align-items:center; gap:30px; font-size:34px; line-height:1.2 }
+h2 i{ width:18px; height:18px; border-radius:4px; background:var(--c2); box-shadow:22px -12px 0 -3px var(--c4) }
+.intro{ margin:8px 0 34px; max-width:720px }
+h3{ font-size:21px; line-height:1.3; margin-bottom:8px }
+
+/* Localisation */
+.loc{ display:grid; grid-template-columns:1.25fr 1fr; gap:40px; align-items:start }
+.loc figure{ border:1px solid var(--trait); border-radius:10px; padding:10px; background:#fff }
+.loc figure img{ width:100%; max-height:720px; object-fit:contain }
+.vignettes{ display:flex; gap:10px; margin-bottom:26px }
+.vignettes img{ width:78px; height:78px; object-fit:cover; border-radius:10px; cursor:pointer; opacity:.55; border:3px solid transparent }
+.vignettes img.actif{ opacity:1; border-color:var(--c2) }
+.chiffres{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0 }
+.chiffres div{ border-left:4px solid var(--c3); padding-left:12px }
+.chiffres dt{ font-size:24px; font-weight:700; color:var(--c1) }
+.chiffres dd{ font-size:15px }
+.pastilles{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px }
+.pastilles span{ font-size:14px; padding:3px 10px; border-radius:20px; background:var(--voile); color:var(--c1) }
+
+/* Applis */
+.apps{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px }
+.apps article{ display:grid; grid-template-columns:200px 1fr; gap:20px; background:#fff; border-radius:10px; padding:16px }
+.capture{ position:relative; min-height:150px; border-radius:8px; background:var(--voile) }
+.capture img{ position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:6px }
+.capture .logo-seul{ object-fit:contain; object-position:center; padding:30px }
+.ouvrir{ display:inline-block; margin-top:12px; font-weight:600 }
+em{ font-style:normal; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--c2) }
+
+/* Cartes thématiques */
+.thema{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px }
+.thema button{ display:flex; flex-direction:column; gap:4px }
+.thema img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; margin-bottom:10px; transition:transform .25s }
+.thema button:hover img{ transform:translateY(-4px) }
+.thema b{ font-size:18px; line-height:1.3 }
+.thema span{ font-size:15px }
+dialog{ margin:auto; max-height:92vh; overflow:auto; border:0; border-radius:12px; padding:24px; max-width:1100px; width:92vw }
+dialog::backdrop{ background:rgba(26,26,46,.7) }
+dialog[open]{ display:grid; grid-template-columns:1.4fr 1fr; gap:28px }
+#v-img{ max-height:80vh; margin:auto }
+.fermer{ position:absolute; top:8px; right:16px; font-size:30px; color:var(--encre) }
+
+/* Profil */
+.profil{ display:grid; grid-template-columns:260px 1fr; gap:50px; align-items:start }
+.photo{ position:relative; aspect-ratio:4/5; border-radius:12px; background:var(--voile) }
+.photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:10px }
+.sans-photo{ grid-template-columns:1fr } .sans-photo .photo{ display:none }
+.competences{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px; margin-bottom:30px }
+.competences dt{ font-weight:700 } .competences dd{ font-size:15px }
+.parcours{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; border-top:1px solid var(--trait); padding-top:24px }
+.parcours h3{ font-size:17px; color:var(--c2) }
+.parcours b{ margin-right:6px }
+
+.phares{ display:flex; flex-wrap:wrap; gap:16px; margin-top:28px }
+.phares h3{ width:100%; font-size:17px; color:var(--c2); margin:0 }
+.phares a{ flex:1 1 280px; display:block; padding:14px 16px; border-radius:10px; background:var(--voile); border-left:4px solid var(--c2); color:var(--texte); text-decoration:none; font-size:15px }
+.phares a b{ display:block; color:var(--encre); font-size:16px; margin-bottom:4px }
+
+/* E-books et formation */
+.sous{ margin:10px 0 14px; color:var(--c1) }
+.ebooks{ display:grid; grid-template-columns:repeat(5,1fr); gap:18px }
+.ebooks a{ display:flex; flex-direction:column; gap:4px; color:var(--encre); text-decoration:none; font-size:14px; line-height:1.3 }
+.ebooks img{ width:100%; border-radius:6px; box-shadow:0 4px 14px rgba(26,26,46,.18); margin-bottom:6px; transition:transform .2s }
+.ebooks a:hover img{ transform:translateY(-4px) }
+.ebooks small{ color:#555 }
+.ebooks span{ font-weight:700; color:var(--c1) }
+.pack{ margin:22px 0 30px; padding:12px 16px; background:#fff; border-left:4px solid var(--c2); border-radius:6px }
+.produits{ display:grid; grid-template-columns:1fr; gap:24px; max-width:760px }
+.produits article{ background:#fff; border-radius:10px; padding:18px }
+.produits .capture{ min-height:180px; margin-bottom:14px }
+.modules{ margin:6px 0 10px 18px; font-size:15px }
+
+/* Contact */
+.contact{ display:grid; grid-template-columns:1.2fr 1fr; gap:50px; margin:0 6vw 60px; padding:50px; border-radius:14px; background:var(--c1); color:var(--c5) }
+.contact h2{ color:#fff; margin-bottom:14px }
+.contact .vide{ color:var(--c4) }
+.contact a{ color:#fff }
+.coords{ margin-top:20px }
+.offres{ list-style:none; padding:0; display:grid; gap:14px; counter-reset:o }
+.offres li{ background:rgba(255,255,255,.08); border-left:4px solid var(--c4); border-radius:6px; padding:12px 16px }
+.offres b{ display:block; color:#fff }
+.offres{ margin-top:22px }
+.commande{ display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:12px; background:#fff; color:var(--encre); border-radius:12px; padding:24px }
+.commande h3{ color:var(--c1); margin:0 }
+.commande label{ display:grid; grid-template-columns:minmax(0,1fr); min-width:0; gap:4px; font-size:14px; font-weight:600 }
+.commande input,.commande select,.commande textarea{ width:100%; min-width:0; font:inherit; font-weight:400; padding:9px 11px; border:1px solid var(--trait); border-radius:6px }
+.commande button{ padding:12px; border-radius:6px; background:var(--c1); color:#fff; font-weight:700; text-align:center }
+.commande .note{ font-size:14px }
+.commande .note a{ color:var(--c1) }
+
+footer{ display:flex; align-items:center; gap:16px; justify-content:center; padding:28px; font-size:14px; border-top:1px solid var(--trait) }
+footer img{ height:22px }
+
+/* Téléphone */
+@media (max-width:820px){
+  .ebooks{ grid-template-columns:repeat(2,1fr) } .accueil,.loc,.apps,.produits,.profil,.contact,dialog[open]{ grid-template-columns:1fr }
+  .thema,.competences,.parcours{ grid-template-columns:repeat(2,1fr) }
+  .apps article{ grid-template-columns:1fr }
+  .barre{ flex-wrap:wrap; gap:8px 16px; padding:10px 6vw }
+  nav{ display:flex; align-items:center; gap:18px; width:100%; overflow-x:auto; scrollbar-width:none }
+  nav a{ margin:0; white-space:nowrap; font-size:15px } nav .cta{ order:-1; padding:6px 14px }
+  section[id]{ scroll-margin-top:110px }
+  .contact{ padding:30px }
+}
+.produits .chiffres{ grid-template-columns:repeat(3,1fr) }
