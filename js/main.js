@@ -51,7 +51,7 @@ v.onclick = e => { if (e.target === v) v.close(); };
 // Compétences
 $("#competences").innerHTML = COMPETENCES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
 
-// E-books : la page en montre 2, les 10 sont dans la fenêtre ; un clic choisit l'e-book dans le formulaire
+// E-books : la page en montre 2, les 10 sont dans la fenêtre ; un clic ouvre les premières pages
 const tous = $("#tous-ebooks");
 $("#voir-ebooks").onclick = () => tous.showModal();
 tous.querySelector(".fermer").onclick = () => tous.close();
@@ -60,11 +60,32 @@ EBOOKS.forEach(([titre, niveau, prix], i) => {
   const n = String(i + 1).padStart(2, "0"), nom = `E-book ${n} : ${titre}`;
   $("#choix-ebooks").insertAdjacentHTML("beforeend", `<option>${nom}</option>`);
   const a = document.createElement("a");
-  a.href = "#contact";
-  a.innerHTML = `<img src="images/ebooks/ebook_${n}.jpg" alt="Couverture : ${titre}" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span>`;
-  a.onclick = () => { tous.close(); $("#commande").elements.quoi.value = nom; };
+  a.href = "#formation";
+  a.innerHTML = `<img src="images/ebooks/ebook_${n}.jpg" alt="Couverture : ${titre}" loading="lazy"><b>${titre}</b><small>${niveau}</small><span>${prix} FCFA</span><u>Lire un aperçu</u>`;
+  a.onclick = e => { e.preventDefault(); lire(i, nom); };
   $("#ebooks").append(a);
 });
+
+// Lecteur : sommaire, introduction et chapitre 1, puis la page suivante floutée et le bouton d'achat
+const lecteur = $("#lecteur");
+let choisi = "";
+function lire(i, nom) {
+  const [titre, , prix] = EBOOKS[i], [lues, total] = APERCUS[i], n = String(i + 1).padStart(2, "0");
+  choisi = nom;
+  $("#lecteur-titre").textContent = titre;
+  $("#lecteur-prix").innerHTML = `<b>${prix} FCFA</b> ${total} pages`;
+  $("#lecteur-pages").innerHTML = Array.from({ length: lues }, (_, k) =>
+    `<img src="images/apercus/${n}/${k + 1}.webp" alt="${titre}, page ${k + 1} de l'aperçu" width="904" height="1276" loading="lazy">`).join("") +
+    `<div class="suite"><img src="images/apercus/${n}/${lues + 1}.webp" alt="" width="904" height="1276" loading="lazy">
+      <div><h3>La suite est dans le livre</h3><p>Tu as lu l'introduction et le chapitre 1. Le livre complet fait ${total} pages.</p><a href="#contact" class="acheter">Acheter, ${prix} FCFA</a></div></div>`;
+  tous.close(); lecteur.showModal(); $("#lecteur-pages").scrollTop = 0;
+}
+$("#lecteur-fermer").onclick = () => lecteur.close();
+$("#lecteur-retour").onclick = () => { lecteur.close(); tous.showModal(); };
+lecteur.onclick = e => {
+  if (e.target === lecteur) lecteur.close();
+  if (e.target.closest(".acheter")) { lecteur.close(); $("#commande").elements.quoi.value = choisi; }
+};
 
 $("#lien-formation").onclick = () => { $("#commande").elements.quoi.value = "Formation IA"; };
 

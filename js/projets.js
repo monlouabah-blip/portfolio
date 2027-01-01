@@ -166,7 +166,7 @@ const APPS = [
  {
   "titre": "Îlots de chaleur et priorité de reboisement",
   "image": "app_ilots_chaleur",
-  "texte": "Appli qui repère les points chauds dans les villes et indique où planter des arbres en priorité. Projet du thème « îlots de chaleur » de la proposition du CURAT aux députés sur la loi climat.",
+  "texte": "Appli qui repère les points chauds dans les villes et indique où planter des arbres en priorité.",
   "chiffres": [
    [
     "5",

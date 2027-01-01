@@ -115,6 +115,16 @@ dialog[open]{ display:grid; grid-template-columns:1.4fr 1fr; gap:28px }
 .ebooks small{ color:#555 }
 .ebooks span{ font-weight:700; color:var(--c1) }
 .pack{ margin:22px 0 30px; padding:12px 16px; background:#fff; border-left:4px solid var(--c2); border-radius:6px }
+.ebooks u{ color:var(--c2) }
+/* Lecteur : premières pages d'un livre */
+#lecteur[open]{ display:grid; grid-template:auto minmax(0,1fr) auto / minmax(0,1fr); gap:0; width:min(760px,96vw); height:92vh; padding:0; overflow:hidden }
+.lecteur-haut,.lecteur-bas{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 18px }
+.lecteur-haut b{ flex:1; text-align:center; line-height:1.2; color:var(--encre) } .lecteur-haut button{ color:var(--c1); font-size:15px; white-space:nowrap } #lecteur-fermer{ font-size:28px; line-height:1 }
+#lecteur-pages{ overflow-y:auto; background:var(--voile); padding:18px }
+#lecteur-pages img{ display:block; width:100%; max-width:640px; height:auto; margin:0 auto 16px; background:#fff; box-shadow:0 2px 10px rgba(26,26,46,.15) }
+.suite{ position:relative } .suite>div{ position:absolute; top:12%; left:50%; transform:translateX(-50%); width:min(400px,88%); padding:24px; border-radius:10px; background:#fff; text-align:center; box-shadow:0 8px 30px rgba(26,26,46,.25) }
+.suite p{ margin:8px 0 18px } .suite h3{ color:var(--c1) }
+.acheter{ display:inline-block; padding:10px 18px; border-radius:6px; background:var(--c1); color:#fff; font-weight:700; text-decoration:none }
 .produits{ display:grid; grid-template-columns:1.7fr 1fr; gap:24px }
 .produits article{ background:#fff; border-radius:10px; padding:18px }
 .produits .capture{ min-height:180px; margin-bottom:14px }
