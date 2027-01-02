@@ -105,7 +105,7 @@ lecteur.onkeydown = e => { if (e.key === "ArrowLeft") lire(rang - 1); if (e.key 
 $("#lien-formation").onclick = () => { $("#commande").elements.quoi.value = "Formation IA"; };
 
 // Commande : le formulaire prépare le message et ouvre WhatsApp (aucun serveur, rien n'est enregistré)
-const WHATSAPP = "2250779218882"; // ton numéro au format international, sans le +
+const WHATSAPP = "2250502409225"; // ton numéro au format international, sans le +
 $("#commande").onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target);
